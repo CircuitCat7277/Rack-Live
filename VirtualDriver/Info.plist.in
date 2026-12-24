@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>RackLiveAudio</string>
+<key>CFBundleIdentifier</key><string>@BUNDLE_ID@</string>
+<key>CFBundleName</key><string>@DEVICE_NAME@</string>
+<key>CFBundlePackageType</key><string>BNDL</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>0.1.1</string>
+<key>CFPlugInFactories</key><dict>
+<key>@FACTORY_ID@</key><string>RackLiveAudio_Create</string>
+</dict>
+<key>CFPlugInTypes</key><dict>
+<key>443ABAB8-E7B3-491A-B985-BEB9187030DB</key><array><string>@FACTORY_ID@</string></array>
+</dict>
+</dict></plist>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="398" height="68" viewBox="0 0 398 68" role="img" aria-labelledby="title">
+  <title id="title">Download Rack Live for macOS</title>
+  <rect x="0.5" y="0.5" width="397" height="67" rx="13" fill="#ca1830" stroke="#f44454"/>
+  <g stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7" fill="none">
+    <path d="M36 20v18m-8-8 8 8 8-8M23 39v6a2 2 0 0 0 2 2h22a2 2 0 0 0 2-2v-6"/>
+  </g>
+  <path d="M69 16v36" stroke="white" opacity=".35"/>
+  <text x="232" y="41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="white">Download Rack Live for macOS</text>
+</svg>

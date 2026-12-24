@@ -1,0 +1,72 @@
+--- a/modules/juce_audio_devices/native/juce_CoreAudio_mac.cpp
++++ b/modules/juce_audio_devices/native/juce_CoreAudio_mac.cpp
+@@ -327,0 +328,1 @@
++using CFArrayProperty = CFProperty<CFArrayRef>;
+@@ -1178,0 +1180,1 @@
++        addInputTaps (ioDevices[toUnderlyingType (PlaybackDirection::input)]);
+@@ -1191,0 +1194,42 @@
++    void addInputTaps (AudioDevice input)
++    {
++        tapUIDs.clear();
++
++       #if JUCE_MAC_API_VERSION_CAN_BE_BUILT (14, 2)
++        if (__builtin_available (macOS 14.2, *))
++        {
++            if (! input.isValid() || ! input.isAggregateDevice())
++                return;
++
++            const AggregateAudioDevice aggregate { input.getId() };
++            const auto list = aggregate.getPropertyOrDefault<CFArrayProperty> (kAudioAggregateDevicePropertyTapList);
++            if (list.get() == nullptr)
++                return;
++
++            for (auto i = CFIndex{}; i < CFArrayGetCount (list.get()); ++i)
++            {
++                const auto value = CFArrayGetValueAtIndex (list.get(), i);
++                if (value != nullptr && CFGetTypeID (value) == CFStringGetTypeID())
++                    tapUIDs.add (String::fromCFString (static_cast<CFStringRef> (value)));
++            }
++
++            if (tapUIDs.isEmpty())
++                return;
++
++            // CortexRack retains process taps when JUCE flattens an aggregate input.
++            constexpr auto direction = PlaybackDirection::input;
++            int inputOffset = 0, aggregateOffset = 0;
++            for (auto device : aggregate.getSubDevices())
++                inputOffset += device.getNumChannels (direction);
++            for (auto device : devices)
++                aggregateOffset += device.getNumChannels (direction);
++
++            const auto tapChannels = input.getNumChannels (direction) - inputOffset;
++            for (int channel = 0; channel < tapChannels; ++channel)
++                channelMap[toUnderlyingType (direction)].set (aggregateOffset + channel, inputOffset + channel);
++        }
++       #else
++        ignoreUnused (input);
++       #endif
++    }
++
+@@ -1305,0 +1350,20 @@
++       #if JUCE_MAC_API_VERSION_CAN_BE_BUILT (14, 2)
++        if (__builtin_available (macOS 14.2, *))
++        {
++            if (! tapUIDs.isEmpty())
++            {
++                ScopedCFArray taps;
++                for (const auto& uid : tapUIDs)
++                {
++                    ScopedCFDictionary tap;
++                    tap.setString (kAudioSubTapUIDKey, uid);
++                    tap.setInt (kAudioSubTapDriftCompensationKey, 1);
++                    taps.appendDictionary (tap);
++                }
++
++                description.setArray (kAudioAggregateDeviceTapListKey, taps);
++                description.setInt (kAudioAggregateDeviceTapAutoStartKey, 1);
++            }
++        }
++       #endif
++
+@@ -1328,0 +1393,1 @@
++    StringArray tapUIDs;
